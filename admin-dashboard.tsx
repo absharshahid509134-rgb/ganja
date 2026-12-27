@@ -9,6 +9,12 @@ type AdminProduct = {
   name: string;
   price: number;
   active: boolean;
+  mainCategory: string | null;
+  subCategory: string | null;
+  supplierSku: string | null;
+  catalogueNumber: number | null;
+  productCode: string;
+  image: string;
   variants: Array<{ id: string; sku: string; size: string | null; color: string | null; stockQuantity: number | null; availability: "AVAILABLE" | "SOLD_OUT" }>;
 };
 type OrderItem = {
@@ -84,6 +90,7 @@ export default function AdminDashboard() {
   const [token, setToken] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [products, setProducts] = useState<AdminProduct[]>([]);
+  const [productSearch, setProductSearch] = useState("");
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [orderStats, setOrderStats] = useState<OrderStats>({ totalOrders: 0, openOrders: 0, unpaidOrders: 0, paidRevenue: 0, byStatus: {} });
   const [orderPage, setOrderPage] = useState(1);
@@ -262,6 +269,12 @@ export default function AdminDashboard() {
   }
 
   const visibleProductCount = useMemo(() => products.filter((item) => item.active).length, [products]);
+  const filteredProducts = useMemo(() => {
+    const query = productSearch.trim().toLocaleLowerCase("en-IN");
+    if (!query) return products;
+    return products.filter((item) => [item.name, item.supplierSku, item.mainCategory, item.subCategory, item.productCode, String(item.catalogueNumber ?? "")]
+      .some((value) => (value ?? "").toLocaleLowerCase("en-IN").includes(query)));
+  }, [products, productSearch]);
 
   return (
     <main className="admin-shell">
@@ -302,9 +315,13 @@ export default function AdminDashboard() {
 
           <section className="admin-panel">
             <div className="admin-panel-heading"><div><p className="admin-eyebrow">CATALOGUE</p><h2>Products</h2></div><span>{products.length} ITEMS</span></div>
-            <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Product</th><th>Price</th><th>Variants</th><th>Visibility</th><th /></tr></thead><tbody>
-              {products.map((product) => <tr key={product.id}><td><strong>{product.name}</strong><small>{product.id}</small></td><td>{money(product.price)}</td><td>{product.variants.length}</td><td><span className={product.active ? "admin-status is-active" : "admin-status"}>{product.active ? "Visible" : "Hidden"}</span></td><td><button className="admin-link-button" onClick={() => void toggleProduct(product)}>{product.active ? "Hide" : "Publish"}</button></td></tr>)}
+            <p className="admin-footnote">Imported master catalogue. Listings stay hidden until you add a retail price, product images and confirmed variants. Supplier codes are preserved separately from your internal product codes.</p>
+            <label className="admin-order-search admin-product-search"><span>SEARCH PRODUCTS</span><input value={productSearch} onChange={(event) => setProductSearch(event.target.value)} placeholder="Product name, Qikink SKU, category or catalogue number…" /></label>
+            <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Product</th><th>Supplier SKU</th><th>Price</th><th>Variants</th><th>Visibility</th><th /></tr></thead><tbody>
+              {filteredProducts.map((product) => <tr key={product.id}><td><strong>{product.name}</strong><small>{product.mainCategory ?? "Uncategorised"} · {product.subCategory ?? "No subcategory"}</small><small>Catalogue #{product.catalogueNumber ?? "—"}</small></td><td>{product.supplierSku ?? "Not supplied"}</td><td>{product.price > 0 ? money(product.price) : "Not set"}</td><td>{product.variants.length || "Not configured"}</td><td><span className={product.active ? "admin-status is-active" : "admin-status"}>{product.active ? "Visible" : product.price > 0 && product.variants.some((variant) => variant.availability === "AVAILABLE") && !product.image.includes("product-placeholder") ? "Ready to publish" : "Draft"}</span></td><td><button className="admin-link-button" onClick={() => void toggleProduct(product)}>{product.active ? "Hide" : "Review"}</button></td></tr>)}
             </tbody></table></div>
+            {filteredProducts.length === 0 && <p className="admin-empty">No products match this search.</p>}
+            <p className="admin-footnote">Showing {filteredProducts.length} of {products.length} catalogue products.</p>
           </section>
 
           <section className="admin-panel admin-orders-panel">

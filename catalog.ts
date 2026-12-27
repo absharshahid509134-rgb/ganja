@@ -37,6 +37,9 @@ function toStorefrontProduct(record: Prisma.ProductGetPayload<{ include: typeof 
       ...(variant.image ? { image: variant.image } : {}),
     })),
     productCode: record.productCode,
+    ...(record.supplierSku ? { supplierSku: record.supplierSku } : {}),
+    ...(record.mainCategory ? { mainCategory: record.mainCategory } : {}),
+    ...(record.subCategory ? { subCategory: record.subCategory } : {}),
     detailNote: record.detailNote,
   };
 }

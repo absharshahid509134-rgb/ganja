@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#eeece7"/>
+  <path d="M425 360h350l95 125-95 85v300H425V570l-95-85 95-125Z" fill="none" stroke="#c4beb3" stroke-width="12"/>
+  <path d="M510 360c0 70 180 70 180 0" fill="none" stroke="#c4beb3" stroke-width="12"/>
+  <text x="600" y="965" text-anchor="middle" fill="#817b72" font-family="Arial,sans-serif" font-size="34" letter-spacing="8">STILL FORM STUDIO</text>
+  <text x="600" y="1020" text-anchor="middle" fill="#9b958b" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">PRODUCT IMAGE PENDING</text>
+</svg>

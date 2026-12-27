@@ -51,6 +51,10 @@ model Product {
   sizes       String[]        @default([])
   colors      Json
   productCode String          @unique
+  catalogueNumber Int?        @unique
+  supplierSku String?         @unique
+  mainCategory String?
+  subCategory String?
   detailNote  String          @db.Text
   active      Boolean         @default(true)
   featured    Boolean         @default(false)

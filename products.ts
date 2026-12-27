@@ -42,6 +42,11 @@ export type Product = {
   colors: ProductOption[];
   variants: ProductVariant[];
   productCode: string;
+  /** Original Qikink product code supplied in the master catalogue, when present. */
+  supplierSku?: string;
+  /** Original top-level and subcategory labels from the supplier catalogue. */
+  mainCategory?: string;
+  subCategory?: string;
   detailNote: string;
 };
 
