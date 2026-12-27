@@ -132,11 +132,22 @@ model Order {
   customerNote      String?       @db.Text
   qikinkOrderId     String?
   paymentReference  String?
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?       @unique
+  paymentVerifiedAt DateTime?
   stockReleasedAt   DateTime?
+  fulfillmentCarrier String?
+  trackingNumber     String?
+  trackingUrl        String?
+  adminNote          String?       @db.Text
+  shippedAt          DateTime?
+  deliveredAt        DateTime?
+  cancelledAt        DateTime?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
   customer          Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
   items             OrderItem[]
+  activities        OrderActivity[]
 
   @@index([status, createdAt])
   @@index([paymentStatus, createdAt])
@@ -161,4 +172,27 @@ model OrderItem {
 
   @@index([orderId])
   @@index([sku])
+}
+
+
+model RazorpayWebhookEvent {
+  id         String   @id @default(cuid())
+  eventKey   String   @unique
+  eventType  String
+  receivedAt DateTime @default(now())
+
+  @@index([eventType, receivedAt])
+}
+
+
+model OrderActivity {
+  id        String   @id @default(cuid())
+  orderId   String
+  type      String
+  message   String   @db.Text
+  actor     String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
 }

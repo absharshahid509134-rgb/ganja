@@ -402,9 +402,9 @@ export default function Storefront({ products }: StorefrontProps) {
                 </div>
                 <div className="cart-summary">
                   <div><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-                  <p>Shipping and taxes are calculated at checkout.</p>
-                  <button className="dark-button checkout-button" disabled>Checkout — coming next <ArrowIcon /></button>
-                  <span className="checkout-note">Checkout is not connected yet. This is a storefront preview.</span>
+                  <p>Shipping is calculated at checkout.</p>
+                  <Link href="/checkout" className="dark-button checkout-button">Proceed to secure checkout <ArrowIcon /></Link>
+                  <span className="checkout-note">Secure online payment · India</span>
                 </div>
               </>
             )}

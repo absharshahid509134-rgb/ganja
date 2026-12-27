@@ -1,39 +1,23 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import ProductDetail from "@/components/product-detail";
-import { getProductFromDatabase } from "@/lib/catalog";
-import { products } from "@/lib/products";
+import Link from "next/link";
 
-export const dynamicParams = true;
+type PageProps = { searchParams: Promise<{ order?: string }> };
 
-type ProductPageProps = {
-  params: Promise<{ slug: string }>;
-};
+export const dynamic = "force-dynamic";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.id }));
-}
-
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const product = await getProductFromDatabase(slug);
-
-  if (!product) return { title: "Piece not found" };
-
-  return {
-    title: product.name,
-    description: product.description,
-    openGraph: {
-      title: `${product.name} | Still Form Studio`,
-      description: product.description,
-      images: [product.image],
-    },
-  };
-}
-
-export default async function ProductPage({ params }: ProductPageProps) {
-  const { slug } = await params;
-  const product = await getProductFromDatabase(slug);
-  if (!product) notFound();
-  return <ProductDetail product={product} />;
+export default async function OrderConfirmationPage({ searchParams }: PageProps) {
+  const { order } = await searchParams;
+  return (
+    <main className="order-confirmation-page">
+      <div className="announcement-bar"><span>Thoughtful pieces. Everyday presence.</span><span className="announcement-right">Still Form Studio · India</span></div>
+      <section className="confirmation-card">
+        <span className="confirmation-check">✓</span>
+        <p className="eyebrow">PAYMENT VERIFIED</p>
+        <h1>Thank you.<br /><em>It’s yours.</em></h1>
+        <p>Your payment has been verified and your order has been recorded.</p>
+        {order && <div className="confirmation-order-number"><span>ORDER REFERENCE</span><strong>{order}</strong></div>}
+        <Link className="dark-button" href="/">Return to the studio <span>→</span></Link>
+      </section>
+      <footer className="checkout-footer"><span>© 2026 STILL FORM STUDIO</span><span>MADE WITH INTENTION · INDIA</span></footer>
+    </main>
+  );
 }

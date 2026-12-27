@@ -339,7 +339,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
               <Link href="/?bag=1">View your bag <ArrowIcon /></Link>
             </div>
           )}
-          <p className="product-detail-note">Taxes, delivery and final availability will be confirmed at checkout. Online checkout is not connected yet.</p>
+          <p className="product-detail-note">Shipping availability and the final total are confirmed securely at checkout.</p>
 
           <div className="product-info-accordions">
             <details open>
