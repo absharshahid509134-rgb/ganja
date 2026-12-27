@@ -1,0 +1,8 @@
+# Add server-only credentials here when the Qikink integration is implemented.
+# Never expose these values through NEXT_PUBLIC_* variables.
+QIKINK_CLIENT_ID=
+QIKINK_CLIENT_SECRET=
+
+# Add payment gateway credentials only on the server.
+PAYMENT_GATEWAY_KEY_ID=
+PAYMENT_GATEWAY_KEY_SECRET=
